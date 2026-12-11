@@ -24,6 +24,30 @@
           "value": "该猜想询问，对每个大于二十七的整数，缺失部件大小个数为偶数的超分拆是否始终多于个数为奇数的超分拆。"
         }
       },
+      "review": {
+        "boundary_cases": "Twenty-seven is excluded and twenty-eight is included. The largest part is excluded from the missing-size interval. A partition supported just at one contributes zero missing sizes to the even class.",
+        "correspondence": {
+          "conclusion": "The count of overpartitions with an even number of missing sizes strictly exceeds the count with an odd number of missing sizes at each admissible size.",
+          "correspondence": "The dependent pair encodes a partition and its set of marked sizes. The interval filter computes absence from the underlying support. Remainders select the two parity classes, and the Lean strict comparison places the odd class first.",
+          "definitions": "Section three defines the optional first overline. Corollary Three dot Two and the proof of Theorem Three dot One define a missing size as positive, strictly below the largest part, and absent in both forms.",
+          "hypotheses": "The size is any positive integer strictly above twenty-seven. The conjecture imposes no restriction on the marking patterns or on the square status of the size.",
+          "reviewer": "site-review-qRKfjOO10JMLsf3hQveWkke6ALHxUzaFe6-Lqst0XG4",
+          "scope": "The statement is the complete Conjecture Three dot Six. The modular residue theorem, generating function and final-section threshold identity address separate assertions.",
+          "source_statement": "The April 2026 first preprint states Conjecture Three dot Six on page thirteen. At every positive integer size above twenty-seven, even missing counts occur in strictly more overpartitions than odd missing counts."
+        },
+        "dependencies": "The target uses Mathlib only, for natural partitions, finite subsets and dependent pairs, the half-open natural interval, filtering, cardinalities and natural-number arithmetic.",
+        "domains": "The outer variable is a natural number, and its bound restricts it to the same positive integers as the paper. Every counted object is a finite partition with a legal set of overlines.",
+        "evidence": {
+          "audit_sha256": "c02fd4d7603243f1b684ea711ac0d3a3c8c2b7a9e1c3c1ed9f963425a5c0c2f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "805e0ee3f0dca9c9dd00ab5a8f25635f8b16bedfc0057cf5996c5b1ab9dcb002"
+        },
+        "nonvacuity": "Admissible sizes exist. At size twenty-eight a partition of ones has no missing size, and a part of size three with twenty-five ones has exactly one missing size. Both permit the empty marking.",
+        "preparer": "site-publication-93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
+        "reviewer": "site-review-qRKfjOO10JMLsf3hQveWkke6ALHxUzaFe6-Lqst0XG4",
+        "source_sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc",
+        "target_digest": "ffa372cfef6087ad73fcf76c644539192a9b36ab501766aa1f07f3a3129126f9"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
         "sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ffa372cfef6087ad73fcf76c644539192a9b36ab501766aa1f07f3a3129126f9"
     }
   }

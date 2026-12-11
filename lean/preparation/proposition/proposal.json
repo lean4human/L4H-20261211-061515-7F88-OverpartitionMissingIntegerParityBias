@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variable $n$ is a positive integer with $n>27$.",
+      "id": "domain-and-cutoff",
+      "lean_fragment": "∀ n : ℕ, 27 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An **overpartition** of a positive integer $n$ is a partition of $n$ in which the first occurrence of each distinct part size may independently be overlined.",
+      "id": "overpartition-carrier",
+      "lean_fragment": "let Overpartition := Σ p : Nat.Partition n, ↥p.parts.toFinset.powerset\n    let overpartitions : Finset Overpartition := Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In an overpartition $\\lambda$ with largest part $L(\\lambda)$, a missing integer is a positive integer $r<L(\\lambda)$ that does not occur as a part of $\\lambda$ in either form.",
+      "id": "missing-positive-part-sizes",
+      "lean_fragment": "let missingCount (overpartition : Overpartition) : ℕ :=\n      let support := overpartition.1.parts.toFinset\n      ((Finset.Ico 1 (support.sup id)).filter (fun r => r ∉ support)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\overline{\\mathcal{M}}_e(n)$ and $\\overline{\\mathcal{M}}_o(n)$ count the overpartitions of $n$ with an even and an odd number of missing integers, respectively. For every positive integer $n>27$, prove that\n\n$$\n\\overline{\\mathcal{M}}_e(n)>\\overline{\\mathcal{M}}_o(n).\n$$",
+      "id": "strict-parity-cardinality",
+      "lean_fragment": "(overpartitions.filter (fun o => missingCount o % 2 = 1)).card <\n      (overpartitions.filter (fun o => missingCount o % 2 = 0)).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the entire conjecture with all legal overline choices, the strict cutoff, and the strict inequality between the two counts. It isolates the claim of eventual positivity of the count difference.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra posed the conjecture in their April 2026 preprint and derived the generating function for the count difference. They cite the Online Encyclopedia of Integer Sequences for the coefficient observations that motivated the conjecture.",
+      "motivation": "The paper identifies a parity statistic for absent part sizes in overpartitions. Its generating function led the authors to conjecture that the even class strictly outnumbers the odd class at every size above twenty-seven.",
+      "statement": "An **overpartition** of a positive integer $n$ is a partition of $n$ in which the first occurrence of each distinct part size may independently be overlined. In an overpartition $\\lambda$ with largest part $L(\\lambda)$, a missing integer is a positive integer $r<L(\\lambda)$ that does not occur as a part of $\\lambda$ in either form.\n\nLet $\\overline{\\mathcal{M}}_e(n)$ and $\\overline{\\mathcal{M}}_o(n)$ count the overpartitions of $n$ with an even and an odd number of missing integers, respectively. For every positive integer $n>27$, prove that\n\n$$\n\\overline{\\mathcal{M}}_e(n)>\\overline{\\mathcal{M}}_o(n).\n$$",
+      "title": "Parity bias for missing integers in overpartitions"
+    },
+    "zh": {
+      "contribution": "形式化命题保留全部允许的上划线选择、严格的下界与两类计数的严格不等式，完整刻画两类计数之差从该界以后始终为正的断言。",
+      "credit": "Subhash Chand Bhoria、Pramod Eyyunni 和 Subhrangsu Santra 在二〇二六年四月的预印本中提出该猜想，并导出两类计数之差的生成函数。论文引述在线整数序列百科全书中的系数观察作为猜想动机。",
+      "motivation": "论文研究超分拆中缺失部件大小个数的奇偶性。由两类计数之差的生成函数，作者提出猜想，对每个大于二十七的整数，缺失个数为偶数的超分拆都严格多于缺失个数为奇数的超分拆。",
+      "statement": "正整数 $n$ 的**超分拆**是 $n$ 的一个分拆，其中每种部件大小的首次出现都可以独立地选择是否加上划线。设超分拆 $\\lambda$ 的最大部件为 $L(\\lambda)$。若正整数 $r<L(\\lambda)$ 在 $\\lambda$ 中既不以带上划线的形式出现，也不以不带上划线的形式出现，则称 $r$ 为缺失整数。\n\n令 $\\overline{\\mathcal{M}}_e(n)$ 和 $\\overline{\\mathcal{M}}_o(n)$ 分别计数缺失整数个数为偶数和奇数的 $n$ 的超分拆。证明对每个正整数 $n>27$，都有\n\n$$\n\\overline{\\mathcal{M}}_e(n)>\\overline{\\mathcal{M}}_o(n).\n$$",
+      "title": "超分拆中缺失整数个数的奇偶偏差"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061515-7F88-OverpartitionMissingIntegerParityBias",
+  "review_scope": {
+    "boundary_cases": "Twenty-seven is excluded and twenty-eight is included. The largest part is excluded from the missing-size interval. A partition supported just at one contributes zero missing sizes to the even class.",
+    "correspondence": {
+      "conclusion": "The count of overpartitions with an even number of missing sizes strictly exceeds the count with an odd number of missing sizes at each admissible size.",
+      "correspondence": "The dependent pair encodes a partition and its set of marked sizes. The interval filter computes absence from the underlying support. Remainders select the two parity classes, and the Lean strict comparison places the odd class first.",
+      "definitions": "Section three defines the optional first overline. Corollary Three dot Two and the proof of Theorem Three dot One define a missing size as positive, strictly below the largest part, and absent in both forms.",
+      "hypotheses": "The size is any positive integer strictly above twenty-seven. The conjecture imposes no restriction on the marking patterns or on the square status of the size.",
+      "reviewer": "site-review-qRKfjOO10JMLsf3hQveWkke6ALHxUzaFe6-Lqst0XG4",
+      "scope": "The statement is the complete Conjecture Three dot Six. The modular residue theorem, generating function and final-section threshold identity address separate assertions.",
+      "source_statement": "The April 2026 first preprint states Conjecture Three dot Six on page thirteen. At every positive integer size above twenty-seven, even missing counts occur in strictly more overpartitions than odd missing counts."
+    },
+    "dependencies": "The target uses Mathlib only, for natural partitions, finite subsets and dependent pairs, the half-open natural interval, filtering, cardinalities and natural-number arithmetic.",
+    "domains": "The outer variable is a natural number, and its bound restricts it to the same positive integers as the paper. Every counted object is a finite partition with a legal set of overlines.",
+    "nonvacuity": "Admissible sizes exist. At size twenty-eight a partition of ones has no missing size, and a part of size three with twenty-five ones has exactly one missing size. Both permit the empty marking.",
+    "preparer": "site-publication-93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
+    "reviewer": "site-review-qRKfjOO10JMLsf3hQveWkke6ALHxUzaFe6-Lqst0XG4",
+    "source_sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc",
+    "target_digest": "ffa372cfef6087ad73fcf76c644539192a9b36ab501766aa1f07f3a3129126f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "Section Three, Subsection One, Conjecture Three dot Six, page thirteen",
+    "path": "README.md",
+    "prior_credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra posed the conjecture and derived the generating function for the difference of the two counts.",
+    "revision": "93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
+    "sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc"
+  },
+  "source_digest": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc",
+  "sources": {
+    "README.md": {
+      "sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 27 < n →\n    let Overpartition := Σ p : Nat.Partition n, ↥p.parts.toFinset.powerset\n    let overpartitions : Finset Overpartition := Finset.univ\n    let missingCount (overpartition : Overpartition) : ℕ :=\n      let support := overpartition.1.parts.toFinset\n      ((Finset.Ico 1 (support.sup id)).filter (fun r => r ∉ support)).card\n    (overpartitions.filter (fun o => missingCount o % 2 = 1)).card <\n      (overpartitions.filter (fun o => missingCount o % 2 = 0)).card\n",
+    "state": "preparing",
+    "target_digest": "ffa372cfef6087ad73fcf76c644539192a9b36ab501766aa1f07f3a3129126f9"
+  },
+  "target_id": "proposition"
+}
