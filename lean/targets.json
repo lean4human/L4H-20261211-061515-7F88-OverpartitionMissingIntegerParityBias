@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061515-7F88-OverpartitionMissingIntegerParityBias",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "An **overpartition** of a positive integer $n$ is a partition of $n$ in which the first occurrence of each distinct part size may independently be overlined. In an overpartition $\\lambda$ with largest part $L(\\lambda)$, a missing integer is a positive integer $r<L(\\lambda)$ that does not occur as a part of $\\lambda$ in either form.\n\nLet $\\overline{\\mathcal{M}}_e(n)$ and $\\overline{\\mathcal{M}}_o(n)$ count the overpartitions of $n$ with an even and an odd number of missing integers, respectively. For every positive integer $n>27$, prove that\n\n$$\n\\overline{\\mathcal{M}}_e(n)>\\overline{\\mathcal{M}}_o(n).\n$$",
+          "title": "Parity bias for missing integers in overpartitions",
+          "value": "The conjecture asks whether, for each integer above twenty-seven, the overpartitions with an even number of missing part sizes always outnumber those with an odd number."
+        },
+        "zh": {
+          "statement": "正整数 $n$ 的**超分拆**是 $n$ 的一个分拆，其中每种部件大小的首次出现都可以独立地选择是否加上划线。设超分拆 $\\lambda$ 的最大部件为 $L(\\lambda)$。若正整数 $r<L(\\lambda)$ 在 $\\lambda$ 中既不以带上划线的形式出现，也不以不带上划线的形式出现，则称 $r$ 为缺失整数。\n\n令 $\\overline{\\mathcal{M}}_e(n)$ 和 $\\overline{\\mathcal{M}}_o(n)$ 分别计数缺失整数个数为偶数和奇数的 $n$ 的超分拆。证明对每个正整数 $n>27$，都有\n\n$$\n\\overline{\\mathcal{M}}_e(n)>\\overline{\\mathcal{M}}_o(n).\n$$",
+          "title": "超分拆中缺失整数个数的奇偶偏差",
+          "value": "该猜想询问，对每个大于二十七的整数，缺失部件大小个数为偶数的超分拆是否始终多于个数为奇数的超分拆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Subhash Chand Bhoria",
+          "Pramod Eyyunni",
+          "Subhrangsu Santra"
+        ],
+        "locator": "Section Three, Subsection One, Conjecture Three dot Six, page thirteen",
+        "path": "README.md",
+        "prior_credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra posed the conjecture and derived the generating function for the difference of the two counts.",
+        "revision": "93f1d0193d07a6c03b46e9c50d7ae8f7ef8aecd8",
+        "sha256": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc"
+      },
+      "state": "preparing",
+      "target_digest": "ffa372cfef6087ad73fcf76c644539192a9b36ab501766aa1f07f3a3129126f9"
+    }
+  }
 }
