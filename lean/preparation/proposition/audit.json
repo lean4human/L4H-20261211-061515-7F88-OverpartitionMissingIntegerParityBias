@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Twenty-seven is excluded and twenty-eight is included. All smaller inputs, including zero, lie outside the assertion.",
+      "clause": "domain-and-cutoff",
+      "conclusion": "For every admissible input, the conclusion compares the complete odd and even cardinalities for that very input.",
+      "definitions": "The source size is an integer. Natural numbers give the same size domain after the stated strict lower bound is applied.",
+      "dependencies": "The domain clause uses the natural numbers and their strict order from the pinned Mathlib import.",
+      "hypotheses": "The source requires a positive integer strictly greater than twenty-seven. The Lean strict comparison expresses both conditions.",
+      "nonvacuity": "Twenty-eight satisfies the strict bound, and a partition consisting of twenty-eight ones supplies a valid marked or unmarked input.",
+      "quantifiers": "The single outer universal binder covers every natural number. The implication restricts the claim to each admissible input.",
+      "scope_and_credit": "Page thirteen of the first preprint gives this exact cutoff under Conjecture Three dot Six by Bhoria, Eyyunni, and Santra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty marking and the marking of every distinct size are both included. Repeated occurrences of one size carry only one marking choice.",
+      "clause": "overpartition-carrier",
+      "conclusion": "Each valid marking produces exactly one dependent pair. The full finite universe includes every such pair in the parity comparison.",
+      "definitions": "The powerset represents independent choices of whether to overline the first occurrence of each occupied size. The multiset of parts still retains each multiplicity.",
+      "dependencies": "The construction uses Mathlib natural partitions, their finite part support, the powerset subtype and the finite dependent-pair universe.",
+      "hypotheses": "The underlying partition has the fixed total size and positive parts. Marking is permitted only for sizes present in that partition.",
+      "nonvacuity": "The all-ones partition has both an unmarked and a first-one-overlined form, which are distinct elements of the finite universe.",
+      "quantifiers": "For each admissible size, the finite universe enumerates every ordinary partition and every subset of its own support.",
+      "scope_and_credit": "The source definition appears at the opening of section three, with examples on page twelve. It credits Corteel and Lovejoy for overpartitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and the largest size are excluded. With largest part one the candidate interval is empty and the missing count is zero.",
+      "clause": "missing-positive-part-sizes",
+      "conclusion": "The filtered cardinality counts each missing size once. Occurrence in either version places that size in the underlying support.",
+      "definitions": "The supremum of the finite nonempty support is the largest part. A size is absent precisely when it is outside this support, regardless of marking.",
+      "dependencies": "The calculation uses Mathlib finite support, the natural-number supremum, the half-open interval, and filtered cardinality.",
+      "hypotheses": "The bound on the total makes the underlying partition nonempty. Candidate sizes must be positive and strictly below its largest part.",
+      "nonvacuity": "At size twenty-eight a part of size three with twenty-five ones has exactly one missing size, namely two. The all-ones partition has zero.",
+      "quantifiers": "For each overpartition, the filter ranges over candidate part sizes from one to strictly below that overpartition’s own largest part.",
+      "scope_and_credit": "Corollary Three dot Two on page twelve defines the missing sizes. The proof of Theorem Three dot One on page fourteen explicitly treats absence in both forms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero missing sizes belong to the even class. The strict order excludes ties, and the comparison is required already at twenty-eight.",
+      "clause": "strict-parity-cardinality",
+      "conclusion": "Writing the odd cardinality on the left of a strict less-than comparison gives exactly the displayed strict greater-than comparison with the even cardinality first.",
+      "definitions": "Remainder zero modulo two selects an even missing count. Remainder one selects an odd missing count. Each filtered cardinality counts marked overpartitions.",
+      "dependencies": "Only finite filters, natural-number remainders and cardinalities enter the statement. The source generating-function and congruence results are contextual.",
+      "hypotheses": "The sole size restriction is that the total exceed twenty-seven. The comparison makes no assumption on square status, congruence class, or marking.",
+      "nonvacuity": "At twenty-eight the all-ones partition gives an even example and a part of size three with twenty-five ones gives an odd example.",
+      "quantifiers": "The two counts are formed at each fixed admissible size and compared for every such size, with no upper bound.",
+      "scope_and_credit": "This is the strict inequality posed by Bhoria, Eyyunni, and Santra on page thirteen. The separate Question Three on page seventeen concerns an aggregate threshold statistic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "805e0ee3f0dca9c9dd00ab5a8f25635f8b16bedfc0057cf5996c5b1ab9dcb002",
+  "repository": "lean4human/L4H-20261211-061515-7F88-OverpartitionMissingIntegerParityBias",
+  "reviewer_operation": "site-review-qRKfjOO10JMLsf3hQveWkke6ALHxUzaFe6-Lqst0XG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses exhaust the applicable content of Conjecture Three dot Six and its definitions in the first preprint. They cover the universal strict lower bound, the complete optional-marking universe, the positive sizes absent in both forms strictly below the largest part, and the strict comparison of the two parity cardinalities. At positive size the maximum exists, and the two remainder conditions are exhaustive and disjoint. The generating function and congruence only describe the difference, while the separately numbered threshold question sums multiplicity statistics. All stated conjecture conditions are represented in the frozen target.",
+  "source_digest": "b68e7f1c196ba7a06b203f6ef8f6d5e10da0a88d515ff44a0a006de1f58ad3fc",
+  "target_id": "proposition"
+}
